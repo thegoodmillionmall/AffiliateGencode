@@ -21,7 +21,8 @@
       </button>
 
       <header class="brand">
-        <img class="brand-logo" src="assets/the-good-million-logo.png" alt="THE GOOD MILLION CO., LTD." />
+        <img class="brand-logo" id="brand-logo" src="assets/the-good-million-logo.png" alt="THE GOOD MILLION CO., LTD." />
+        <div class="brand-logo-fallback" id="brand-logo-fallback" hidden>THE GOOD MILLION CO., LTD.</div>
         <p class="brand-kicker">AFFILIATE CREATOR HUB</p>
       </header>
 
@@ -314,6 +315,22 @@
               <h2>ตั้งค่า</h2>
               <p>จัดการผู้ใช้และสิทธิ์การเข้าถึงระบบแอดมิน</p>
             </div>
+            <section class="logo-settings">
+              <div>
+                <h3>โลโก้เว็บไซต์</h3>
+                <p>อัปโหลดโลโก้ใหม่ หรือกดลบเพื่อกลับไปใช้ไฟล์โลโก้หลักในโฟลเดอร์ assets</p>
+              </div>
+              <div class="logo-preview-box">
+                <img id="settings-logo-preview" src="assets/the-good-million-logo.png" alt="THE GOOD MILLION CO., LTD." />
+              </div>
+              <div class="logo-actions">
+                <label class="ghost-button logo-upload-button">
+                  อัปโหลดโลโก้
+                  <input id="logo-upload" type="file" accept="image/png,image/jpeg,image/webp" />
+                </label>
+                <button class="ghost-button danger" id="logo-delete" type="button">ลบโลโก้ที่อัปโหลด</button>
+              </div>
+            </section>
             <form class="settings-form" id="user-form">
               <label class="field">
                 <span>USERNAME</span>

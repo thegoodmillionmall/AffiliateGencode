@@ -1,7 +1,9 @@
 const STORAGE_KEY = "tgm-records";
 const ADMIN_USERS_KEY = "tgm-admin-users";
 const ADMIN_SESSION_KEY = "tgm-admin-session";
+const SETTINGS_KEY = "tgm-settings";
 const SUPABASE_PLACEHOLDER_URL = "https://YOUR_PROJECT_ID.supabase.co";
+const DEFAULT_LOGO_SRC = "assets/the-good-million-logo.png";
 
 const appPanel = document.querySelector(".app-panel");
 const tabs = document.querySelectorAll(".tab-button");
@@ -13,6 +15,11 @@ const addClipButton = document.querySelector("#add-clip");
 const resultPanel = document.querySelector("#result-panel");
 const resultTitle = document.querySelector("#result-title");
 const resultOutput = document.querySelector("#result-output");
+const brandLogo = document.querySelector("#brand-logo");
+const brandLogoFallback = document.querySelector("#brand-logo-fallback");
+const settingsLogoPreview = document.querySelector("#settings-logo-preview");
+const logoUpload = document.querySelector("#logo-upload");
+const logoDeleteButton = document.querySelector("#logo-delete");
 const adminGear = document.querySelector("#admin-gear");
 const adminPanel = document.querySelector("#admin-panel");
 const adminLogin = document.querySelector("#admin-login");
@@ -104,14 +111,19 @@ async function syncFromSupabase() {
     return;
   }
 
-  const [{ data: records, error: recordsError }, { data: users, error: usersError }] = await Promise.all([
+  const [{ data: records, error: recordsError }, { data: users, error: usersError }, { data: settings, error: settingsError }] = await Promise.all([
     client.from("tgm_records").select("*").order("created_at", { ascending: false }),
     client.from("tgm_admin_users").select("*").order("created_at", { ascending: true }),
+    client.from("tgm_settings").select("*"),
   ]);
 
   if (recordsError || usersError) {
     console.warn("Supabase sync failed", recordsError || usersError);
     return;
+  }
+
+  if (settingsError) {
+    console.warn("Supabase settings sync failed", settingsError);
   }
 
   localStorage.setItem(
@@ -137,6 +149,14 @@ async function syncFromSupabase() {
       })),
     ),
   );
+  if (!settingsError) {
+    localStorage.setItem(
+      SETTINGS_KEY,
+      JSON.stringify(
+        Object.fromEntries((settings || []).map((setting) => [setting.key, setting.value])),
+      ),
+    );
+  }
   remoteSyncReady = true;
 }
 
@@ -187,11 +207,75 @@ async function deleteUserFromSupabase(userId) {
   if (error) console.warn("Supabase user delete failed", error);
 }
 
+function loadSettings() {
+  return JSON.parse(localStorage.getItem(SETTINGS_KEY) || "{}");
+}
+
+function saveSettings(settings) {
+  localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings));
+  persistSettingsToSupabase(settings);
+}
+
+async function persistSettingsToSupabase(settings) {
+  const client = getSupabaseClient();
+  if (!client) return;
+  const rows = Object.entries(settings).map(([key, value]) => ({ key, value }));
+  if (!rows.length) return;
+  const { error } = await client.from("tgm_settings").upsert(rows);
+  if (error) console.warn("Supabase settings save failed", error);
+}
+
+async function deleteSettingFromSupabase(key) {
+  const client = getSupabaseClient();
+  if (!client) return;
+  const { error } = await client.from("tgm_settings").delete().eq("key", key);
+  if (error) console.warn("Supabase settings delete failed", error);
+}
+
 function createId(prefix) {
   if (globalThis.crypto?.randomUUID) {
     return `${prefix}-${globalThis.crypto.randomUUID()}`;
   }
   return `${prefix}-${Date.now()}-${Math.random().toString(16).slice(2)}`;
+}
+
+function getActiveLogoSrc() {
+  return loadSettings().logoDataUrl || DEFAULT_LOGO_SRC;
+}
+
+function showLogoFallback() {
+  brandLogo.hidden = true;
+  brandLogoFallback.hidden = false;
+}
+
+function renderLogo() {
+  const logoSrc = getActiveLogoSrc();
+  brandLogo.hidden = false;
+  brandLogoFallback.hidden = true;
+  brandLogo.src = logoSrc;
+
+  if (settingsLogoPreview) {
+    settingsLogoPreview.src = logoSrc;
+  }
+
+  if (logoDeleteButton) {
+    logoDeleteButton.disabled = !loadSettings().logoDataUrl;
+  }
+}
+
+function saveCustomLogo(dataUrl) {
+  const settings = loadSettings();
+  settings.logoDataUrl = dataUrl;
+  saveSettings(settings);
+  renderLogo();
+}
+
+function deleteCustomLogo() {
+  const settings = loadSettings();
+  delete settings.logoDataUrl;
+  localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings));
+  deleteSettingFromSupabase("logoDataUrl");
+  renderLogo();
 }
 
 function defaultAdminFields() {
@@ -1262,6 +1346,41 @@ modalForm.addEventListener("submit", (event) => {
   closeModal();
 });
 
+brandLogo.addEventListener("error", showLogoFallback);
+
+if (settingsLogoPreview) {
+  settingsLogoPreview.addEventListener("error", () => {
+    settingsLogoPreview.src = "";
+    settingsLogoPreview.alt = "THE GOOD MILLION CO., LTD.";
+  });
+}
+
+logoUpload.addEventListener("change", (event) => {
+  const file = event.target.files?.[0];
+  if (!file) return;
+
+  if (!file.type.startsWith("image/")) {
+    alert("กรุณาเลือกไฟล์รูปภาพเท่านั้น");
+    event.target.value = "";
+    return;
+  }
+
+  if (file.size > 1024 * 1024) {
+    alert("กรุณาใช้ไฟล์โลโก้ขนาดไม่เกิน 1 MB");
+    event.target.value = "";
+    return;
+  }
+
+  const reader = new FileReader();
+  reader.addEventListener("load", () => {
+    saveCustomLogo(reader.result);
+    event.target.value = "";
+  });
+  reader.readAsDataURL(file);
+});
+
+logoDeleteButton.addEventListener("click", deleteCustomLogo);
+
 userForm.addEventListener("submit", (event) => {
   event.preventDefault();
   const currentUser = getCurrentUser();
@@ -1364,6 +1483,7 @@ document.querySelector("#support-form").addEventListener("submit", (event) => {
 
 async function initializeApp() {
   await syncFromSupabase();
+  renderLogo();
   loadAdminUsers();
   loadRecords();
   addClip();

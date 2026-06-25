@@ -102,6 +102,18 @@ textarea {
   background: rgba(255, 255, 255, 0.62);
 }
 
+.brand-logo-fallback {
+  width: min(360px, 84vw);
+  padding: 16px 18px;
+  border: 1px solid rgba(101, 190, 180, 0.25);
+  border-radius: var(--radius);
+  background: rgba(255, 255, 255, 0.62);
+  color: var(--brand-dark);
+  font-size: var(--font-lg);
+  font-weight: 700;
+  text-align: center;
+}
+
 .brand-kicker,
 footer {
   margin: 0;
@@ -640,6 +652,66 @@ input[type="radio"] {
   padding: 0 18px;
 }
 
+.logo-settings {
+  display: grid;
+  grid-template-columns: minmax(220px, 1fr) minmax(220px, 320px) auto;
+  gap: 14px;
+  align-items: center;
+  padding: 14px;
+  margin-bottom: 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--panel-soft);
+}
+
+.logo-settings h3 {
+  margin: 0 0 4px;
+  font-size: var(--font-lg);
+}
+
+.logo-settings p {
+  margin: 0;
+  color: var(--muted);
+  font-size: var(--font-sm);
+}
+
+.logo-preview-box {
+  display: grid;
+  place-items: center;
+  min-height: 86px;
+  padding: 10px;
+  border: 1px dashed var(--line-strong);
+  border-radius: var(--radius);
+  background: #fff;
+}
+
+.logo-preview-box img {
+  max-width: 100%;
+  max-height: 72px;
+  object-fit: contain;
+}
+
+.logo-actions {
+  display: grid;
+  gap: 8px;
+}
+
+.logo-upload-button {
+  display: grid;
+  place-items: center;
+  min-height: 40px;
+  cursor: pointer;
+}
+
+.logo-upload-button input {
+  display: none;
+}
+
+.ghost-button.danger {
+  color: #9d3b3b;
+  border-color: #f0b7b7;
+}
+
 .user-table {
   min-width: 680px;
 }
@@ -1059,6 +1131,14 @@ footer {
   }
 
   .settings-form {
+    grid-template-columns: 1fr;
+  }
+
+  .logo-settings {
+    grid-template-columns: 1fr;
+  }
+
+  .logo-actions {
     grid-template-columns: 1fr;
   }
 
