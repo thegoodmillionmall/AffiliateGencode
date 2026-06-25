@@ -448,7 +448,6 @@ function switchTab(tabName) {
 function showFront() {
   appPanel.hidden = false;
   adminPanel.hidden = true;
-  resultPanel.hidden = resultOutput.textContent.trim() === "";
   pageShell.classList.remove("admin-shell");
 }
 
@@ -456,7 +455,6 @@ function showAdmin() {
   loadAdminUsers();
   const user = getCurrentUser();
   appPanel.hidden = true;
-  resultPanel.hidden = true;
   adminPanel.hidden = false;
   pageShell.classList.add("admin-shell");
   loginError.hidden = true;
