@@ -1,0 +1,414 @@
+<!doctype html>
+<html lang="th">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>THE GOOD MILLION Creator Hub</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Mitr:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase-config.js"></script>
+  </head>
+  <body>
+    <main class="page-shell">
+      <button class="admin-gear" id="admin-gear" type="button" aria-label="เข้าสู่หลังบ้าน">
+        <svg viewBox="0 0 24 24" focusable="false" aria-hidden="true">
+          <path d="M12 15.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7Z" />
+          <path d="M19.4 15a1.8 1.8 0 0 0 .36 1.98l.05.05a2.18 2.18 0 0 1-3.08 3.08l-.05-.05a1.8 1.8 0 0 0-1.98-.36 1.8 1.8 0 0 0-1.1 1.66V21.5a2.18 2.18 0 0 1-4.36 0v-.08a1.8 1.8 0 0 0-1.1-1.66 1.8 1.8 0 0 0-1.98.36l-.05.05a2.18 2.18 0 0 1-3.08-3.08l.05-.05A1.8 1.8 0 0 0 3.5 15a1.8 1.8 0 0 0-1.66-1.1H1.76a2.18 2.18 0 0 1 0-4.36h.08a1.8 1.8 0 0 0 1.66-1.1 1.8 1.8 0 0 0-.36-1.98l-.05-.05a2.18 2.18 0 0 1 3.08-3.08l.05.05a1.8 1.8 0 0 0 1.98.36 1.8 1.8 0 0 0 1.1-1.66V2a2.18 2.18 0 0 1 4.36 0v.08a1.8 1.8 0 0 0 1.1 1.66 1.8 1.8 0 0 0 1.98-.36l.05-.05a2.18 2.18 0 0 1 3.08 3.08l-.05.05a1.8 1.8 0 0 0-.36 1.98 1.8 1.8 0 0 0 1.66 1.1h.08a2.18 2.18 0 0 1 0 4.36h-.08A1.8 1.8 0 0 0 19.4 15Z" />
+        </svg>
+      </button>
+
+      <header class="brand">
+        <img class="brand-logo" src="assets/the-good-million-logo.png" alt="THE GOOD MILLION CO., LTD." />
+        <p class="brand-kicker">AFFILIATE CREATOR HUB</p>
+      </header>
+
+      <section class="app-panel" aria-label="THE GOOD MILLION creator forms">
+        <div class="tabs" role="tablist" aria-label="เลือกแบบฟอร์ม">
+          <button class="tab-button active" type="button" role="tab" aria-selected="true" data-tab="gen-code">ส่ง Gen Code</button>
+          <button class="tab-button" type="button" role="tab" aria-selected="false" data-tab="support">ขอ Flash Sale / คูปอง</button>
+        </div>
+
+        <form class="form-view active" id="gen-code-form" data-view="gen-code">
+          <div class="section-heading">
+            <h1>ส่ง Gen Code</h1>
+            <p>กรอกข้อมูลคลิปและ Gen Code เพื่อให้ทีมพิจารณาทำโฆษณา ส่งหลายคลิปพร้อมกันได้ กรุณาแจ้งรายละเอียดให้ครบ</p>
+          </div>
+
+          <label class="field">
+            <span>TIKTOK USERNAME</span>
+            <input name="username" type="text" placeholder="@yourusername" autocomplete="off" required />
+          </label>
+
+          <label class="field">
+            <span>แคมเปญ (CAMPAIGN)</span>
+            <select name="campaign" required>
+              <option value="ทั่วไป">ทั่วไป</option>
+              <option value="เปิดตัวสินค้า">เปิดตัวสินค้า</option>
+              <option value="Flash Sale">Flash Sale</option>
+              <option value="คูปองพิเศษ">คูปองพิเศษ</option>
+            </select>
+          </label>
+
+          <div class="clip-list" id="clip-list"></div>
+
+          <button class="ghost-button" id="add-clip" type="button">+ เพิ่มคลิป</button>
+          <button class="primary-button" type="submit">ส่งข้อมูล</button>
+        </form>
+
+        <form class="form-view" id="support-form" data-view="support">
+          <div class="section-heading">
+            <h1>ขอ Flash Sale &amp; คูปอง</h1>
+            <p>เลือกรับการสนับสนุนพิเศษสำหรับช่องของคุณ</p>
+          </div>
+
+          <label class="field">
+            <span>TIKTOK USERNAME</span>
+            <input name="username" type="text" placeholder="@yourusername" autocomplete="off" required />
+          </label>
+
+          <fieldset class="request-options">
+            <legend>ประเภทคำขอ (REQUEST TYPE)</legend>
+
+            <label class="request-card">
+              <input type="radio" name="requestType" value="Flash Sale ไลฟ์สด" checked />
+              <span class="request-icon flash-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" focusable="false">
+                  <path d="M13.4 2 5.8 13.1h5.1L9.8 22l8.4-12.6h-5.3L13.4 2Z" />
+                </svg>
+              </span>
+              <span class="request-text">
+                <strong>Flash Sale ไลฟ์สด</strong>
+                <small>แนะนำสำหรับเวลาไลฟ์</small>
+              </span>
+            </label>
+
+            <label class="request-card">
+              <input type="radio" name="requestType" value="คูปองซัพพอร์ตช่อง" />
+              <span class="request-icon coupon-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" focusable="false">
+                  <path d="M4.8 7.2a2 2 0 0 1 2-2h10.4a2 2 0 0 1 2 2v2.1a2.7 2.7 0 0 0 0 5.4v2.1a2 2 0 0 1-2 2H6.8a2 2 0 0 1-2-2v-2.1a2.7 2.7 0 0 0 0-5.4V7.2Z" />
+                  <path d="M10 8.1h4M10 12h4M10 15.9h2.6" />
+                </svg>
+              </span>
+              <span class="request-text">
+                <strong>คูปองซัพพอร์ตช่อง</strong>
+                <small>แนะนำสำหรับสายคลิป</small>
+              </span>
+            </label>
+          </fieldset>
+
+          <label class="field">
+            <span>รายละเอียดเพิ่มเติม (OPTIONAL)</span>
+            <textarea name="detail" placeholder="เช่น ไลฟ์วันที่ 25 เวลา 2 ทุ่ม"></textarea>
+          </label>
+
+          <button class="primary-button" type="submit">ส่งคำขอ (Submit Request)</button>
+        </form>
+
+      </section>
+
+      <section class="admin-panel" id="admin-panel" hidden aria-label="พื้นที่แอดมิน">
+        <form class="admin-login" id="admin-login">
+          <button class="admin-close" id="admin-close-login" type="button" aria-label="กลับหน้าบ้าน">×</button>
+          <div class="section-heading">
+            <h1>เข้าสู่หลังบ้าน</h1>
+            <p>เข้าสู่ระบบเพื่อจัดการรายการ Gen Code และ Dashboard แอดมิน</p>
+          </div>
+          <label class="field">
+            <span>USERNAME</span>
+            <input name="username" type="text" autocomplete="username" required />
+          </label>
+          <label class="field">
+            <span>PASSWORD</span>
+            <input name="password" type="password" autocomplete="current-password" required />
+          </label>
+          <p class="login-error" id="login-error" hidden>Username หรือ Password ไม่ถูกต้อง</p>
+          <button class="primary-button" type="submit">เข้าสู่ระบบ</button>
+        </form>
+
+        <section class="admin-workspace" id="admin-workspace" hidden>
+          <div class="admin-topbar">
+            <div>
+              <p class="brand-kicker">ADMIN AREA</p>
+              <h1 id="admin-title">รออนุมัติ</h1>
+              <p class="admin-userline" id="admin-userline"></p>
+            </div>
+            <div class="admin-actions">
+              <button class="ghost-button" id="back-to-front" type="button">กลับหน้าบ้าน</button>
+              <button class="primary-button" id="admin-logout" type="button">ออกจากระบบ</button>
+            </div>
+          </div>
+
+          <nav class="admin-menu" id="admin-menu" aria-label="เมนูแอดมิน"></nav>
+
+          <section class="admin-screen active" id="approval-screen" data-admin-screen="approval">
+            <div class="admin-section">
+              <div class="admin-section-head">
+                <div>
+                  <h2>Gen Code รออนุมัติ</h2>
+                  <p id="approval-count-label">0 รายการ</p>
+                </div>
+                <button class="ghost-button export-button" id="export-approval" type="button">Export Excel</button>
+              </div>
+              <div class="table-wrap">
+                <table class="admin-table action-table">
+                  <thead>
+                    <tr>
+                      <th>วันที่ส่ง</th>
+                      <th>Creator / Campaign</th>
+                      <th>คลิป / Gen Code</th>
+                      <th>อนุมัติ</th>
+                      <th>จัดส่ง</th>
+                      <th>ยอดเงิน</th>
+                      <th>สถานะ</th>
+                      <th>จัดการ</th>
+                    </tr>
+                  </thead>
+                  <tbody id="approval-clip-rows"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="admin-section">
+              <div class="admin-section-head">
+                <div>
+                  <h2>คำขอ Flash Sale / คูปอง รออนุมัติ</h2>
+                  <p id="approval-support-count-label">0 รายการ</p>
+                </div>
+                <button class="ghost-button export-button" id="export-support-approval" type="button">Export Excel</button>
+              </div>
+              <div class="table-wrap">
+                <table class="admin-table action-table">
+                  <thead>
+                    <tr>
+                      <th>วันที่ส่ง</th>
+                      <th>Creator / ประเภท</th>
+                      <th>รายละเอียดคำขอ</th>
+                      <th>อนุมัติ</th>
+                      <th>มูลค่า</th>
+                      <th>ช่วงเวลา</th>
+                      <th>จัดการ</th>
+                    </tr>
+                  </thead>
+                  <tbody id="approval-support-list"></tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+
+          <section class="admin-screen" id="dashboard-screen" data-admin-screen="dashboard">
+            <div class="section-heading">
+              <h2>Dashboard</h2>
+              <p>ภาพรวมสถานะงาน ยอดเงิน และแคมเปญทั้งหมด</p>
+            </div>
+            <div class="dashboard-summary">
+              <section class="summary-block">
+                <div class="summary-block-head">
+                  <h3>สรุป Gen Code</h3>
+                  <p>สถานะคลิปและยอดเงิน</p>
+                </div>
+                <div class="summary-grid" id="summary-grid" aria-label="สรุปสถานะ Gen Code"></div>
+              </section>
+              <section class="summary-block">
+                <div class="summary-block-head">
+                  <h3>สรุป Flash Sale / คูปอง</h3>
+                  <p>สถานะคำขอและมูลค่าคูปอง</p>
+                </div>
+                <div class="summary-grid support-summary-grid" id="support-summary-grid" aria-label="สรุปคำขอ Flash Sale และคูปอง"></div>
+              </section>
+            </div>
+            <form class="filter-panel" id="admin-filters">
+              <label class="field compact">
+                <span>วันที่เริ่มต้น</span>
+                <input name="dateFrom" type="date" />
+              </label>
+              <label class="field compact">
+                <span>วันที่สิ้นสุด</span>
+                <input name="dateTo" type="date" />
+              </label>
+              <label class="field compact">
+                <span>สถานะอนุมัติ</span>
+                <select name="approvalStatus">
+                  <option value="all">ทั้งหมด</option>
+                  <option value="pending">รอดำเนินการ</option>
+                  <option value="approved">อนุมัติ</option>
+                  <option value="rejected">ไม่อนุมัติ</option>
+                </select>
+              </label>
+              <label class="field compact">
+                <span>สถานะจัดส่ง</span>
+                <select name="shippingStatus">
+                  <option value="all">ทั้งหมด</option>
+                  <option value="not_sent">ยังไม่ส่ง</option>
+                  <option value="sent">จัดส่งแล้ว</option>
+                </select>
+              </label>
+              <label class="field compact">
+                <span>สถานะแคมเปญ</span>
+                <select name="campaignState">
+                  <option value="all">ทั้งหมด</option>
+                  <option value="active">ยังไม่สิ้นสุด</option>
+                  <option value="ended">สิ้นสุดแล้ว</option>
+                </select>
+              </label>
+              <button class="ghost-button reset-filters" type="button" id="reset-filters">ล้างตัวกรอง</button>
+            </form>
+            <div class="admin-section">
+              <div class="admin-section-head">
+                <div>
+                  <h2>รายการ Gen Code รายคลิป</h2>
+                  <p id="clip-count-label">0 รายการ</p>
+                </div>
+                <button class="ghost-button export-button" id="export-dashboard" type="button">Export Excel</button>
+              </div>
+              <div class="table-wrap">
+                <table class="admin-table action-table">
+                  <thead>
+                    <tr>
+                      <th>วันที่ส่ง</th>
+                      <th>Creator / Campaign</th>
+                      <th>คลิป / Gen Code</th>
+                      <th>อนุมัติ</th>
+                      <th>จัดส่ง</th>
+                      <th>ยอดเงิน</th>
+                      <th>สถานะ</th>
+                      <th>จัดการ</th>
+                    </tr>
+                  </thead>
+                  <tbody id="admin-clip-rows"></tbody>
+                </table>
+              </div>
+            </div>
+            <div class="admin-section">
+              <div class="admin-section-head">
+                <div>
+                  <h2>คำขอ Flash Sale / คูปอง</h2>
+                  <p id="support-count-label">0 รายการ</p>
+                </div>
+                <button class="ghost-button export-button" id="export-support" type="button">Export Excel</button>
+              </div>
+              <div class="table-wrap">
+                <table class="admin-table action-table">
+                  <thead>
+                    <tr>
+                      <th>วันที่ส่ง</th>
+                      <th>Creator / ประเภท</th>
+                      <th>รายละเอียดคำขอ</th>
+                      <th>อนุมัติ</th>
+                      <th>มูลค่า</th>
+                      <th>ช่วงเวลา</th>
+                      <th>จัดการ</th>
+                    </tr>
+                  </thead>
+                  <tbody id="support-list"></tbody>
+                </table>
+              </div>
+          </div>
+          </section>
+
+          <section class="admin-screen" id="settings-screen" data-admin-screen="settings">
+            <div class="section-heading">
+              <h2>ตั้งค่า</h2>
+              <p>จัดการผู้ใช้และสิทธิ์การเข้าถึงระบบแอดมิน</p>
+            </div>
+            <form class="settings-form" id="user-form">
+              <label class="field">
+                <span>USERNAME</span>
+                <input name="username" type="text" required />
+              </label>
+              <label class="field">
+                <span>PASSWORD</span>
+                <input name="password" type="text" required />
+              </label>
+              <label class="field">
+                <span>ROLE</span>
+                <select name="role" required>
+                  <option value="admin">admin</option>
+                  <option value="approver">approver</option>
+                  <option value="viewer">viewer</option>
+                </select>
+              </label>
+              <button class="primary-button" type="submit">เพิ่มผู้ใช้</button>
+            </form>
+            <div class="table-wrap">
+              <table class="admin-table user-table">
+                <thead>
+                  <tr>
+                    <th>Username</th>
+                    <th>Password</th>
+                    <th>Role</th>
+                    <th>จัดการ</th>
+                  </tr>
+                </thead>
+                <tbody id="user-rows"></tbody>
+              </table>
+            </div>
+          </section>
+        </section>
+      </section>
+
+      <div class="modal-layer" id="admin-modal" hidden>
+        <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+          <div class="modal-head">
+            <div>
+              <p class="brand-kicker" id="modal-kicker">ADMIN</p>
+              <h2 id="modal-title">รายละเอียด</h2>
+            </div>
+            <button class="admin-close" id="modal-close" type="button" aria-label="ปิด">×</button>
+          </div>
+          <form class="modal-form" id="modal-form"></form>
+        </div>
+      </div>
+
+      <section class="result-panel" id="result-panel" hidden>
+        <div>
+          <p class="result-label">บันทึกล่าสุด</p>
+          <h2 id="result-title">ส่งข้อมูลสำเร็จ</h2>
+        </div>
+        <pre id="result-output"></pre>
+      </section>
+
+      <footer>© THE GOOD MILLION CO., LTD.</footer>
+    </main>
+
+    <template id="clip-template">
+      <article class="clip-card">
+        <div class="clip-head">
+          <span class="clip-title"></span>
+          <button class="icon-button remove-clip" type="button" aria-label="ลบคลิป">
+            <svg viewBox="0 0 24 24" focusable="false" aria-hidden="true">
+              <path d="M7 7l10 10M17 7 7 17" />
+            </svg>
+          </button>
+        </div>
+
+        <label class="field compact">
+          <span>VIDEO LINK</span>
+          <input name="videoLink" type="url" placeholder="https://www.tiktok.com/..." required />
+        </label>
+
+        <label class="field compact">
+          <span>GEN CODE</span>
+          <input name="genCode" type="text" placeholder="เช่น GC2024XXXX" required />
+        </label>
+
+        <fieldset class="status-group">
+          <legend>VIDEO STATUS</legend>
+          <label>
+            <input type="radio" name="status" value="เพิ่งลงคลิป / ยังไม่มีออเดอร์" checked />
+            <span>เพิ่งลงคลิป / ยังไม่มีออเดอร์</span>
+          </label>
+          <label>
+            <input type="radio" name="status" value="คลิปมียอดวิว / ยอดขายแล้ว" />
+            <span>คลิปมียอดวิว / ยอดขายแล้ว</span>
+          </label>
+        </fieldset>
+      </article>
+    </template>
+
+    <script src="app.js"></script>
+  </body>
+</html>
