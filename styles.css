@@ -123,8 +123,7 @@ footer {
   letter-spacing: 0.08em;
 }
 
-.app-panel,
-.result-panel {
+.app-panel {
   border: 1px solid var(--line);
   border-radius: calc(var(--radius) + 10px);
   background: rgba(255, 255, 255, 0.82);
@@ -424,17 +423,6 @@ input[type="radio"] {
   border: 1px dashed var(--line-strong);
   color: var(--brand-dark);
   background: rgba(255, 255, 255, 0.6);
-}
-
-.result-panel {
-  display: grid;
-  gap: 12px;
-  margin-top: 14px;
-  padding: 16px;
-}
-
-.result-panel[hidden] {
-  display: none;
 }
 
 .admin-panel {
@@ -1004,16 +992,6 @@ input[type="radio"] {
   justify-content: flex-end;
 }
 
-.result-label {
-  color: var(--brand-dark);
-  font-size: var(--font-sm);
-  font-weight: 600;
-}
-
-.result-panel h2 {
-  font-size: var(--font-lg);
-}
-
 pre {
   overflow: auto;
   margin: 0;
@@ -1024,6 +1002,24 @@ pre {
   font-family: Consolas, monospace;
   font-size: var(--font-sm);
   white-space: pre-wrap;
+}
+
+.success-modal {
+  display: grid;
+  gap: 18px;
+  justify-items: center;
+  padding: 12px 0 4px;
+  text-align: center;
+}
+
+.success-modal p {
+  margin: 0;
+  color: var(--muted);
+  font-size: var(--font-md);
+}
+
+.success-modal .primary-button {
+  width: min(220px, 100%);
 }
 
 footer {

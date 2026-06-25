@@ -12,9 +12,6 @@ const pageShell = document.querySelector(".page-shell");
 const clipList = document.querySelector("#clip-list");
 const clipTemplate = document.querySelector("#clip-template");
 const addClipButton = document.querySelector("#add-clip");
-const resultPanel = document.querySelector("#result-panel");
-const resultTitle = document.querySelector("#result-title");
-const resultOutput = document.querySelector("#result-output");
 const brandLogo = document.querySelector("#brand-logo");
 const brandLogoFallback = document.querySelector("#brand-logo-fallback");
 const settingsLogoPreview = document.querySelector("#settings-logo-preview");
@@ -505,11 +502,25 @@ function addClip() {
   refreshClipLabels();
 }
 
-function showResult(title, payload) {
-  resultTitle.textContent = title;
-  resultOutput.textContent = JSON.stringify(payload, null, 2);
-  resultPanel.hidden = false;
-  resultPanel.scrollIntoView({ behavior: "smooth", block: "nearest" });
+function showResult() {
+  modalKicker.textContent = "SUCCESS";
+  modalTitle.textContent = "บันทึกสำเร็จ";
+  modalForm.dataset.type = "success";
+  modalForm.dataset.recordId = "";
+  modalForm.dataset.clipId = "";
+  modalForm.innerHTML = `
+    <div class="success-modal">
+      <p>ระบบบันทึกข้อมูลเรียบร้อยแล้ว</p>
+      <button class="primary-button" type="button" data-close-modal>ตกลง</button>
+    </div>
+  `;
+  adminModal.hidden = false;
+
+  window.setTimeout(() => {
+    if (modalForm.dataset.type === "success") {
+      closeModal();
+    }
+  }, 1800);
 }
 
 function saveRecord(type, payload) {
@@ -1467,7 +1478,7 @@ document.querySelector("#gen-code-form").addEventListener("submit", (event) => {
   event.preventDefault();
   const payload = collectGenCode(event.currentTarget);
   saveRecord("gen-code", payload);
-  showResult("ส่งข้อมูล Gen Code สำเร็จ", payload);
+  showResult();
   event.currentTarget.reset();
   clipList.innerHTML = "";
   addClip();
@@ -1477,7 +1488,7 @@ document.querySelector("#support-form").addEventListener("submit", (event) => {
   event.preventDefault();
   const payload = collectSupport(event.currentTarget);
   saveRecord("support", payload);
-  showResult("ส่งคำขอสำเร็จ", payload);
+  showResult();
   event.currentTarget.reset();
 });
 
